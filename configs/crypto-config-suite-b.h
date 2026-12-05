@@ -14,10 +14,10 @@
  *
  * Distinguishing features:
  * - no RSA or classic DH, fully based on ECC
+ * - 192-bit minimum level of security only: secp384r1, SHA-384 and
+ *   AES-256-GCM. secp256r1 and SHA-256 are deliberately not enabled, so
+ *   that no peer can negotiate a weaker key exchange.
  * - optimized for low RAM usage
- *
- * Possible improvements:
- * - if 128-bit security is enough, disable secp384r1 and SHA-512
  *
  * To be used in conjunction with configs/config-suite-b.h. */
 
@@ -27,10 +27,8 @@
 #define PSA_WANT_ALG_ECDH                        1
 #define PSA_WANT_ALG_ECDSA                       1
 #define PSA_WANT_ALG_GCM                         1
-#define PSA_WANT_ALG_SHA_256                     1
 #define PSA_WANT_ALG_SHA_384                     1
 #define PSA_WANT_ALG_SHA_512                     1
-#define PSA_WANT_ECC_SECP_R1_256                 1
 #define PSA_WANT_ECC_SECP_R1_384                 1
 #define PSA_WANT_ALG_TLS12_PRF                   1
 

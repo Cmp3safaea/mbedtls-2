@@ -1,0 +1,9 @@
+Default behavior changes
+   * The sample configuration pair configs/config-suite-b.h and
+     configs/crypto-config-suite-b.h now only enables the Suite B 192-bit
+     minimum level of security: ECDHE on secp384r1 with
+     TLS-ECDHE-ECDSA-WITH-AES-256-GCM-SHA384. secp256r1, SHA-256 and
+     TLS-ECDHE-ECDSA-WITH-AES-128-GCM-SHA256 are no longer enabled, so a
+     peer can no longer negotiate a secp256r1 key exchange with a build made
+     from these files. Certificates with secp256r1 keys or SHA-256
+     signatures can no longer be used with this configuration.
