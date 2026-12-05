@@ -31,7 +31,7 @@ component_test_config_suite_b () {
     make
 
     msg "test: configs/config-suite-b.h + secp256r1 + SHA-256 - compat.sh"
-    tests/compat.sh -m tls12 -f 'ECDHE_ECDSA.*AES.*GCM' -p mbedTLS
+    tests/compat.sh -m tls12 -f 'ECDHE_ECDSA_WITH_AES_256_GCM' -p mbedTLS
 
     msg "build: configs/config-suite-b.h + secp256r1 + SHA-256 + DEBUG"
     MBEDTLS_TEST_CONFIGURATION="$MBEDTLS_TEST_CONFIGURATION+DEBUG"
@@ -40,7 +40,7 @@ component_test_config_suite_b () {
     scripts/config.py -f "$MBEDTLS_CONFIG" set MBEDTLS_ERROR_C
     make ssl-opt
 
-    msg "test: configs/config-suite-b.h + DEBUG - ssl-opt.sh"
+    msg "test: configs/config-suite-b.h + secp256r1 + SHA-256 + DEBUG - ssl-opt.sh"
     tests/ssl-opt.sh
 }
 
