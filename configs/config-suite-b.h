@@ -12,10 +12,11 @@
  *
  * Distinguishing features:
  * - no RSA or classic DH, fully based on ECC
+ * - 192-bit minimum level of security only: ECDHE on secp384r1 with
+ *   AES-256-GCM (see configs/crypto-config-suite-b.h)
  * - optimized for low RAM usage
  *
  * Possible improvements:
- * - if 128-bit security is enough, disable secp384r1 and SHA-512
  * - use embedded certs in DER format and disable PEM_PARSE_C and BASE64_C
  *
  * See README.txt for usage instructions.
@@ -35,8 +36,7 @@
 
 /* Save ROM and a few bytes of RAM by specifying our own ciphersuite list */
 #define MBEDTLS_SSL_CIPHERSUITES                        \
-    MBEDTLS_TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,    \
-    MBEDTLS_TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+    MBEDTLS_TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
 
 /*
  * Save RAM at the expense of interoperability: do this only if you control

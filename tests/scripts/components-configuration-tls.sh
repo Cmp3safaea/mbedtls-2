@@ -19,10 +19,21 @@ component_test_config_suite_b () {
     msg "test: configs/config-suite-b.h - unit tests"
     make test
 
-    msg "test: configs/config-suite-b.h - compat.sh"
+    # The test programs only have built-in test certificates with secp256r1
+    # keys and SHA-256 signatures, and this configuration has no
+    # MBEDTLS_FS_IO to load others, so the interoperability tests need
+    # secp256r1 and SHA-256 back.
+    msg "build: configs/config-suite-b.h + secp256r1 + SHA-256"
+    MBEDTLS_TEST_CONFIGURATION="$MBEDTLS_TEST_CONFIGURATION+P256"
+    make clean
+    scripts/config.py -c "$CRYPTO_CONFIG" -o set PSA_WANT_ECC_SECP_R1_256
+    scripts/config.py -c "$CRYPTO_CONFIG" -o set PSA_WANT_ALG_SHA_256
+    make
+
+    msg "test: configs/config-suite-b.h + secp256r1 + SHA-256 - compat.sh"
     tests/compat.sh -m tls12 -f 'ECDHE_ECDSA.*AES.*GCM' -p mbedTLS
 
-    msg "build: configs/config-suite-b.h + DEBUG"
+    msg "build: configs/config-suite-b.h + secp256r1 + SHA-256 + DEBUG"
     MBEDTLS_TEST_CONFIGURATION="$MBEDTLS_TEST_CONFIGURATION+DEBUG"
     make clean
     scripts/config.py -f "$MBEDTLS_CONFIG" set MBEDTLS_DEBUG_C
